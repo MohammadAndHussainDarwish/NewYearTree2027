@@ -10,17 +10,17 @@
 
   function makeTree() {
     const rows = 21;
-    const lines = [];
+    treeElement.replaceChildren();
     for (let row = 0; row < rows; row += 1) {
       const width = row * 2 + 1;
-      const indent = " ".repeat(rows - row - 1);
       let digits = "";
       for (let column = 0; column < width; column += 1) {
         digits += Math.random() > 0.49 ? "1" : "0";
       }
-      lines.push(indent + digits);
+      const line = document.createElement("span");
+      line.textContent = digits;
+      treeElement.appendChild(line);
     }
-    treeElement.textContent = lines.join("\n");
   }
 
   function updateCountdown() {
