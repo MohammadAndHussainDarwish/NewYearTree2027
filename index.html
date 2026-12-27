@@ -64,40 +64,8 @@
         <div class="tree-rotator" id="tree-rotator">
           <div class="tree-star" aria-hidden="true">✦</div>
           <div class="tree-crown">
-            <svg class="tree-volume volume-back" viewBox="0 0 360 430" aria-hidden="true">
-              <path d="M180 5 153 48 166 45 128 94 148 90 105 143 127 139 77 202 104 197 20 284 145 263 168 286 192 286 215 263 340 284 256 197 283 202 233 139 255 143 212 90 232 94 194 45 207 48Z"/>
-            </svg>
-            <svg class="tree-foliage" viewBox="0 0 360 430" aria-hidden="true">
-              <defs>
-                <linearGradient id="foliageFill" x1="0%" y1="0%" x2="100%" y2="15%">
-                  <stop offset="0%" stop-color="#124337"/><stop offset="47%" stop-color="#17644a"/><stop offset="100%" stop-color="#0b302d"/>
-                </linearGradient>
-              </defs>
-              <path class="foliage-shape" d="M180 5 153 48 166 45 128 94 148 90 105 143 127 139 77 202 104 197 20 284 145 263 168 286 192 286 215 263 340 284 256 197 283 202 233 139 255 143 212 90 232 94 194 45 207 48Z"/>
-              <path class="foliage-highlight" d="M180 17 158 49 169 47 136 92 152 89 113 140 132 137 87 198 112 194 39 274 150 253 176 259 187 262 210 256 322 276 248 198 270 201 227 144 246 147 207 94 224 96 192 52 201 53Z"/>
-              <path class="branch-line" d="M180 65 143 97m37-32 40 33M180 120l-55 51m55-51 56 52M180 180 104 251m76-71 77 71M180 244l-75 18m75-18 76 18"/>
-            </svg>
-            <div class="binary-tree" id="binary-tree" role="img" aria-label="شجرة عيد ميلاد مصنوعة من الأصفار والواحدات"></div>
-            <svg class="ribbons" viewBox="0 0 360 430" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="ribbonA" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#ff5678"/><stop offset="48%" stop-color="#ffcb67"/><stop offset="100%" stop-color="#b66cff"/>
-                </linearGradient>
-                <linearGradient id="ribbonB" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#49e3c2"/><stop offset="52%" stop-color="#69a9ff"/><stop offset="100%" stop-color="#ff77a8"/>
-                </linearGradient>
-              </defs>
-              <path class="ribbon-path ribbon-path-a" d="M170 8 C145 32 220 49 230 72 S120 101 113 126 S245 151 257 175 S88 206 95 230 S270 258 273 284" fill="none" stroke="url(#ribbonA)" stroke-width="7" stroke-linecap="round"/>
-              <path class="ribbon-path ribbon-path-b" d="M190 10 C208 35 132 51 129 75 S257 100 252 126 S102 152 98 177 S269 205 263 231 S79 258 82 284" fill="none" stroke="url(#ribbonB)" stroke-width="5" stroke-linecap="round"/>
-              <g class="tree-lights">
-                <circle cx="163" cy="50" r="4"/><circle cx="209" cy="82" r="4"/><circle cx="128" cy="118" r="4"/>
-                <circle cx="221" cy="151" r="4"/><circle cx="115" cy="191" r="4"/><circle cx="239" cy="222" r="4"/>
-                <circle cx="113" cy="263" r="4"/><circle cx="244" cy="296" r="4"/><circle cx="106" cy="333" r="4"/>
-                <circle cx="242" cy="369" r="4"/>
-              </g>
-            </svg>
+            <canvas class="tree-art" id="tree-art" role="img" aria-label="شجرة عيد ميلاد ثلاثية الأبعاد مصنوعة من الأصفار والواحدات"></canvas>
           </div>
-          <div class="tree-trunk" aria-hidden="true"></div>
         </div>
         <div class="scene-orbit orbit-front" aria-hidden="true"></div>
         <div class="santa-orbit" aria-hidden="true">
@@ -105,7 +73,7 @@
         </div>
         <div class="gift-layer" id="gift-layer" aria-hidden="true"></div>
         <div class="tree-platform" aria-hidden="true"></div>
-        <div class="scene-caption"><span class="caption-dot"></span> مصنوعة من <b>0</b> و <b>1</b>، ومزيّنة بالأمل</div>
+        <div class="scene-caption"><span class="caption-dot"></span> مصنوعة من <b>0</b> و <b>1</b> وعبارات <b>C++</b></div>
       </div>
     </section>
 
