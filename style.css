@@ -12,6 +12,26 @@
 
 html { min-width: 320px; background: #071522; }
 
+.welcome-toast {
+  position: fixed;
+  z-index: 10;
+  top: 22px;
+  left: 50%;
+  max-width: calc(100% - 32px);
+  padding: 13px 20px;
+  border: 1px solid rgba(120, 235, 208, .32);
+  border-radius: 12px;
+  color: #e8f4fb;
+  background: rgba(12, 34, 43, .96);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .32), 0 0 22px rgba(120, 235, 208, .1);
+  font-size: 13px;
+  text-align: center;
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition: opacity .35s ease, transform .35s ease;
+}
+.welcome-toast.is-hidden { opacity: 0; transform: translate(-50%, -12px); pointer-events: none; }
+
 body {
   margin: 0;
   min-height: 100vh;

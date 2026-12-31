@@ -3,9 +3,6 @@
   const treeCanvas = document.getElementById("tree-art");
   const treeContext = treeCanvas.getContext("2d");
   const countdownIds = ["days", "hours", "minutes", "seconds"];
-  const targetDate = new Date(2027, 0, 1, 0, 0, 0, 0);
-  const yearStart = new Date(2026, 0, 1).getTime();
-  const yearEnd = targetDate.getTime();
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const treePoints = [];
@@ -141,6 +138,10 @@
 
   function updateCountdown() {
     const now = Date.now();
+    const currentYear = new Date(now).getFullYear();
+    const nextYear = currentYear + 1;
+    const yearStart = new Date(currentYear, 0, 1).getTime();
+    const yearEnd = new Date(nextYear, 0, 1).getTime();
     const remaining = Math.max(0, yearEnd - now);
     const values = [
       Math.floor(remaining / 86400000),
@@ -153,6 +154,19 @@
     });
 
     const progress = Math.max(0, Math.min(1, (now - yearStart) / (yearEnd - yearStart)));
+    document.title = `ليلة ${nextYear} | شجرة من الأصفار والواحدات`;
+    document.getElementById("brand-year").textContent = String(nextYear);
+    document.getElementById("lead-year").textContent = String(nextYear);
+    document.getElementById("countdown-year").textContent = String(nextYear);
+    document.getElementById("year-old").textContent = String(currentYear);
+    document.getElementById("year-new").textContent = String(nextYear);
+    document.getElementById("old-year-label").textContent = String(currentYear);
+    document.getElementById("new-year-label").textContent = String(nextYear);
+    document.getElementById("footer-year").textContent = String(nextYear);
+    document.getElementById("year-transition").setAttribute(
+      "aria-label",
+      `${nextYear} تتقدم لتحل مكان ${currentYear}`
+    );
     const track = document.getElementById("year-track");
     track.querySelector(".year-glow").style.width = `${progress * 100}%`;
     const oldYear = document.getElementById("year-old");
@@ -162,8 +176,11 @@
     document.getElementById("year-new").style.left = `${newYearPosition}px`;
     document.getElementById("year-progress-label").textContent = progress >= 1
       ? "أهلاً بعام جديد مليء بالأمل"
-      : `اكتمل ${Math.floor(progress * 100)}٪ من رحلتنا إلى 2027`;
+      : `اكتمل ${Math.floor(progress * 100)}٪ من رحلتنا إلى ${nextYear}`;
   }
+
+  const welcomeToast = document.getElementById("welcome-toast");
+  window.setTimeout(() => welcomeToast.classList.add("is-hidden"), 6000);
 
   let rotation = -16;
   let dragging = false;

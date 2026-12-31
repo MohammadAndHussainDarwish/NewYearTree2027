@@ -4,14 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071522">
-  <meta name="description" content="احتفل بقدوم 2027 مع شجرة عيد ميلاد رقمية متحركة وثلج وألعاب نارية.">
-  <title>ليلة 2027 | شجرة من الأصفار والواحدات</title>
+  <meta name="description" content="احتفل بالعام الجديد مع شجرة عيد ميلاد رقمية متحركة وثلج وألعاب نارية.">
+  <title>ليلة رأس السنة | شجرة من الأصفار والواحدات</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="welcome-toast" id="welcome-toast" role="status" aria-live="polite">
+    تمت برمجة هذا الموقع بواسطة محمد وحسين درويش
+  </div>
   <canvas class="fx-canvas" id="snow" aria-hidden="true"></canvas>
   <canvas class="fx-canvas fireworks-canvas" id="fireworks" aria-hidden="true"></canvas>
   <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -19,9 +22,9 @@
 
   <main class="page-shell">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="ليلة 2027">
+      <a class="brand" href="#" aria-label="ليلة رأس السنة">
         <span class="brand-mark">01</span>
-        <span>ليلة <b>2027</b></span>
+        <span>ليلة <b id="brand-year">2027</b></span>
       </a>
       <span class="live-tag"><i></i> العدّ التنازلي بدأ</span>
     </header>
@@ -30,10 +33,10 @@
       <div class="intro">
         <p class="eyebrow"><span class="eyebrow-line"></span> كل بداية حكاية جديدة</p>
         <h1 id="headline">نودّع عاماً،<br><span>ونستقبل حلماً.</span></h1>
-        <p class="lead">دع الأرقام تدور، والأمنيات تلمع... 2027 على الأبواب.</p>
+        <p class="lead">دع الأرقام تدور، والأمنيات تلمع... <span id="lead-year">2027</span> على الأبواب.</p>
 
         <div class="countdown-wrap">
-          <div class="countdown-label"><span>الوقت حتى بداية 2027</span><span class="countdown-spark">✦</span></div>
+          <div class="countdown-label"><span>الوقت حتى بداية <b id="countdown-year">2027</b></span><span class="countdown-spark">✦</span></div>
           <div class="countdown" aria-live="polite">
             <div class="time-unit"><strong id="days">000</strong><span>يوم</span></div>
             <span class="time-separator">:</span>
@@ -45,14 +48,14 @@
           </div>
         </div>
 
-        <div class="year-transition" aria-label="2027 تتقدم لتحل مكان 2026">
+        <div class="year-transition" id="year-transition" aria-label="السنة الجديدة تتقدم لتحل مكان السنة الحالية">
           <div class="year-caption"><span>لحظة التحوّل</span><span id="year-progress-label">جارٍ تجهيز أمنيات السنة الجديدة</span></div>
           <div class="year-track" id="year-track">
             <span class="year-old" id="year-old">2026</span>
             <span class="year-new" id="year-new">2027</span>
             <span class="year-glow" aria-hidden="true"></span>
           </div>
-          <div class="year-ends"><span>وداعاً 2026</span><span>أهلاً 2027</span></div>
+          <div class="year-ends"><span>وداعاً <b id="old-year-label">2026</b></span><span>أهلاً <b id="new-year-label">2027</b></span></div>
         </div>
 
         <p class="drag-hint"><span class="drag-icon">↔</span> اسحب الشجرة لتديرها بالاتجاه الذي تحب</p>
@@ -79,7 +82,7 @@
 
     <footer class="footer">
       <span>ليكن القادم أجمل من كل ما مضى.</span>
-      <span class="footer-code">0101 <i>✦</i> 2027</span>
+      <span class="footer-code">0101 <i>✦</i> <b id="footer-year">2027</b></span>
     </footer>
   </main>
   <script src="script.js"></script>
